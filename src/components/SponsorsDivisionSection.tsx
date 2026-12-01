@@ -41,20 +41,69 @@ export const SponsorsDivisionSection: React.FC<SponsorsDivisionSectionProps> = (
           <div className="absolute -right-24 -top-24 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-[#d0fe1d]/10 blur-3xl pointer-events-none" />
 
           <div className="relative z-10 text-center space-y-5 sm:space-y-6 max-w-4xl mx-auto">
-            {/* Status Beacon */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#d0fe1d]/10 border border-[#d0fe1d]/40 text-[#d0fe1d] text-[11px] sm:text-xs font-rajdhani font-bold uppercase tracking-[0.2em]">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d0fe1d] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#d0fe1d]" />
-              </span>
-              <span>ANNOUNCEMENTS IN PROGRESS</span>
-            </div>
-
             {/* Prominent Coming Soon Heading */}
-            <div className="space-y-2 py-2 sm:py-4">
-              <h3 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-orbitron font-black text-white tracking-widest uppercase">
-                COMING SOON<span className="text-[#d0fe1d]">...</span>
-              </h3>
+            <div className="space-y-6 py-2 sm:py-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                <a
+                  href="https://kdaerospacesystems.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block relative p-6 sm:p-8 bg-black/80 rounded-2xl border border-white/20 hover:border-[#d0fe1d] hover:shadow-[0_0_30px_rgba(208,254,29,0.25)] transition-all duration-300"
+                  title="Visit KD Aerospace Systems"
+                >
+                  <div className="absolute top-3 right-3 text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-[#d0fe1d]/10 text-[#d0fe1d] border border-[#d0fe1d]/30">
+                    Official Sponsor
+                  </div>
+                  <div className="flex flex-col items-center justify-center space-y-4">
+                    <div className="w-full h-24 sm:h-28 flex items-center justify-center bg-white p-3 rounded-xl shadow-inner overflow-hidden">
+                      <img
+                        src="/assets/aistudio/NotebookLM_Mind_Map_4b4fb9dd.png"
+                        alt="KD Aerospace Systems Logo"
+                        className="max-h-full max-w-full object-contain filter drop-shadow group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="space-y-1 text-center">
+                      <h4 className="font-orbitron font-bold text-base sm:text-lg text-white group-hover:text-[#d0fe1d] transition-colors">
+                        KD Aerospace Systems
+                      </h4>
+                      <p className="text-xs text-neutral-400 font-rajdhani tracking-wider flex items-center justify-center gap-1">
+                        <span>kdaerospacesystems.com</span>
+                        <ArrowRight className="w-3 h-3 text-[#d0fe1d] group-hover:translate-x-1 transition-transform" />
+                      </p>
+                    </div>
+                  </div>
+                </a>
+
+                <a
+                  href="https://vyomtics.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block relative p-6 sm:p-8 bg-black/80 rounded-2xl border border-white/20 hover:border-[#d0fe1d] hover:shadow-[0_0_30px_rgba(208,254,29,0.25)] transition-all duration-300"
+                  title="Visit Vyomtics"
+                >
+                  <div className="absolute top-3 right-3 text-[10px] font-mono font-bold uppercase tracking-widest px-2.5 py-1 rounded bg-[#d0fe1d]/10 text-[#d0fe1d] border border-[#d0fe1d]/30">
+                    Official Sponsor
+                  </div>
+                  <div className="flex flex-col items-center justify-center space-y-4">
+                    <div className="w-full h-24 sm:h-28 flex items-center justify-center bg-white p-3 rounded-xl shadow-inner overflow-hidden">
+                      <img
+                        src="/assets/aistudio/WhatsApp_Image_2026-12-01_at_2.17.08_PM_913c2562.jpeg"
+                        alt="Vyomtics Logo"
+                        className="max-h-full max-w-full object-contain filter drop-shadow group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="space-y-1 text-center">
+                      <h4 className="font-orbitron font-bold text-base sm:text-lg text-white group-hover:text-[#d0fe1d] transition-colors">
+                        Vyomtics
+                      </h4>
+                      <p className="text-xs text-neutral-400 font-rajdhani tracking-wider flex items-center justify-center gap-1">
+                        <span>vyomtics.com</span>
+                        <ArrowRight className="w-3 h-3 text-[#d0fe1d] group-hover:translate-x-1 transition-transform" />
+                      </p>
+                    </div>
+                  </div>
+                </a>
+              </div>
             </div>
 
             {/* Sponsorship Inquiries & Partnership Deck CTA */}
