@@ -120,7 +120,7 @@ export const PRIZE_POOLS: { d20: DivisionPrizePool; d40: DivisionPrizePool } = {
       },
       {
         place: '3rd Place (2)',
-        amount: '₹10,000',
+        amount: '₹11,000',
         title: '2nd Runner-Up',
         perks: [],
       },
