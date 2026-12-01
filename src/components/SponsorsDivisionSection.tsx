@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Building2, Mail, ArrowRight } from 'lucide-react';
+import { Building2, Mail, ArrowRight } from 'lucide-react';
 
 export interface SponsorsDivisionSectionProps {
   onNavigate?: (tab: string) => void;
@@ -21,13 +21,8 @@ export const SponsorsDivisionSection: React.FC<SponsorsDivisionSectionProps> = (
       <div className="w-full max-w-[1440px] 2xl:max-w-[1600px] mx-auto space-y-8 sm:space-y-10 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-3 px-2">
-          <div className="inline-flex items-center gap-2 text-xs font-rajdhani font-bold uppercase tracking-[0.22em] text-[#d0fe1d]">
-            <Award className="w-3.5 h-3.5" />
-            <span>OFFICIAL INDUSTRY ALLIANCES &amp; SPONSORSHIPS</span>
-          </div>
-
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-orbitron font-black text-white uppercase tracking-wider">
-            SPONSORS &amp; <span className="text-[#d0fe1d]">INDUSTRY PARTNERS</span>
+            SPONSORS
           </h2>
         </div>
 
