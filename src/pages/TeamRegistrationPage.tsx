@@ -263,8 +263,51 @@ export const TeamRegistrationPage: React.FC<TeamRegistrationPageProps> = ({
           </div>
         )}
 
-        {/* STEP 1: TEAM & INSTITUTION */}
-        {step === 1 && (
+        {/* REGISTRATIONS CLOSED NOTICE */}
+        {step < 4 && (
+          <div className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 shadow-xl text-center max-w-3xl mx-auto space-y-6">
+            <div className="w-16 h-16 mx-auto rounded-full bg-red-100 border border-red-300 flex items-center justify-center text-red-600 text-2xl font-bold">
+              🔒
+            </div>
+            <div className="space-y-3">
+              <span className="inline-block bg-red-50 text-red-700 px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-wider border border-red-200">
+                Deadline Passed · Dec 03, 2026
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-sans font-black text-blue-950 uppercase tracking-tight">
+                REGISTRATIONS ARE NOW CLOSED
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                Online registration for the Galgotias Drone Soccer League (GDSL 2026) officially closed on <strong className="text-blue-950">December 03, 2026</strong>. All 32 collegiate squad slots have reached full capacity.
+              </p>
+            </div>
+
+            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('login')}
+                className="px-6 py-3 rounded-xl bg-blue-900 text-white font-sans font-bold text-xs uppercase tracking-wider hover:bg-blue-800 transition-all cursor-pointer shadow-md"
+              >
+                Sign In to Squad Dashboard →
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('overview')}
+                className="px-6 py-3 rounded-xl bg-slate-100 text-slate-700 font-sans font-bold text-xs uppercase tracking-wider hover:bg-slate-200 transition-all cursor-pointer"
+              >
+                View Tournament Overview
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="px-6 py-3 rounded-xl bg-slate-100 text-slate-700 font-sans font-bold text-xs uppercase tracking-wider hover:bg-slate-200 transition-all cursor-pointer"
+              >
+                Contact Secretariat
+              </button>
+            </div>
+          </div>
+        )}
+
+        {false && step === 1 && (
           <form
             onSubmit={handleNextStep}
             className="bg-white border border-blue-200 rounded-3xl p-6 sm:p-10 shadow-xs text-left space-y-6"
@@ -281,7 +324,7 @@ export const TeamRegistrationPage: React.FC<TeamRegistrationPageProps> = ({
             {/* Team leader: Continue with Google (shown only when Google sign-in is configured) */}
             {googleLeader ? (
               <p className="text-xs font-sans text-slate-600">
-                Signed in with Google as <strong className="text-blue-950">{googleLeader.profile.email}</strong> (team leader).
+                Signed in with Google as <strong className="text-blue-950">{googleLeader?.profile?.email || ''}</strong> (team leader).
               </p>
             ) : (
               <GoogleSignInButton
