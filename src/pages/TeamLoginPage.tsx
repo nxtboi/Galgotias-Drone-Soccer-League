@@ -16,6 +16,7 @@ import { loginWithServer, type AdminRole } from '../services/apiClient';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { AdminAccessRequest } from '../components/AdminAccessRequest';
 import { GDSL_TOURNAMENT_INFO } from '../data/droneSoccerData';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_LABEL } from '../config/registration';
 
 export interface TeamLoginPageProps {
   onLoginSuccess: (team: RegisteredTeamProfile) => void;
@@ -169,14 +170,20 @@ export const TeamLoginPage: React.FC<TeamLoginPageProps> = ({
                 Sign In to Portal
               </h1>
               <p className="text-xs sm:text-sm text-neutral-400">
-                Don&apos;t have a registered squad yet?{' '}
-                <button
-                  type="button"
-                  onClick={() => onNavigate('register')}
-                  className="text-[#d0fe1d] hover:underline font-semibold cursor-pointer"
-                >
-                  Register your squad →
-                </button>
+                {REGISTRATION_OPEN ? (
+                  <>
+                    Don&apos;t have a registered squad yet?{' '}
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('register')}
+                      className="text-[#d0fe1d] hover:underline font-semibold cursor-pointer"
+                    >
+                      Register your squad →
+                    </button>
+                  </>
+                ) : (
+                  <>Registrations for GDSL 2026 are closed. Registered squads can sign in below.</>
+                )}
               </p>
             </div>
 
@@ -345,7 +352,11 @@ export const TeamLoginPage: React.FC<TeamLoginPageProps> = ({
                   saveRegisteredTeam(team);
                   onLoginSuccess(team);
                 }}
-                onNewLeader={() => onNavigate('register')}
+                onNewLeader={() =>
+                  REGISTRATION_OPEN
+                    ? onNavigate('register')
+                    : setErrorMessage('Registrations are closed. This Google account is not linked to a registered squad.')
+                }
                 onError={setErrorMessage}
               />
             </form>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { GcdisLogo } from './GcdisLogo';
 import { RegisteredTeamProfile } from '../data/teamAuthData';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_LABEL } from '../config/registration';
 
 export interface NavigationProps {
   activeTab: string;
@@ -175,7 +176,7 @@ export const Navigation: React.FC<NavigationProps> = ({
             onClick={() => handleNavClick('register')}
             className="xotc-btn-lime px-4 sm:px-5 py-2.5 min-h-[40px] text-xs sm:text-sm whitespace-nowrap flex items-center gap-2 cursor-pointer"
           >
-            <span>REGISTER SQUAD</span>
+            <span>{REGISTRATION_OPEN ? 'REGISTER SQUAD' : REGISTRATION_CLOSED_LABEL.toUpperCase()}</span>
           </button>
 
           {/* Mobile Menu Toggle */}
@@ -273,7 +274,7 @@ export const Navigation: React.FC<NavigationProps> = ({
               onClick={() => handleNavClick('register')}
               className="xotc-btn-lime w-full py-3 text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>REGISTER SQUAD (D-20 &amp; D-40 POOLS)</span>
+              <span>{REGISTRATION_OPEN ? 'REGISTER SQUAD (D-20 & D-40 POOLS)' : REGISTRATION_CLOSED_LABEL.toUpperCase()}</span>
             </button>
           </div>
         </div>

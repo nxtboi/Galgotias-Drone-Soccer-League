@@ -12,6 +12,7 @@ import {
   Grid,
   CheckCircle2
 } from 'lucide-react';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_LABEL } from '../config/registration';
 
 export interface GalleryPhoto {
   id: string;
@@ -548,8 +549,8 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({ onNavigate }) => {
             onClick={() => onNavigate?.('register')}
             className="xotc-btn-lime px-6 py-3.5 text-sm whitespace-nowrap flex items-center gap-2 cursor-pointer shrink-0"
           >
-            <span>REGISTER YOUR SQUAD</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{REGISTRATION_OPEN ? 'REGISTER YOUR SQUAD' : REGISTRATION_CLOSED_LABEL.toUpperCase()}</span>
+            {REGISTRATION_OPEN && <ArrowRight className="w-4 h-4" />}
           </button>
         </div>
 

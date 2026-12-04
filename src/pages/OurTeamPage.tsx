@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { TEAM_CATEGORIES, TEAM_MEMBERS, TeamMember, TeamCategory } from '../data/teamData';
 import { GcdisLogo } from '../components/GcdisLogo';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_LABEL } from '../config/registration';
 
 export interface OurTeamPageProps {
   onNavigate: (page: string) => void;
@@ -537,7 +538,7 @@ export const OurTeamPage: React.FC<OurTeamPageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('register')}
               className="xotc-btn-lime px-6 py-3 text-xs w-full sm:w-auto text-center cursor-pointer"
             >
-              REGISTER SQUAD NOW
+              {REGISTRATION_OPEN ? 'REGISTER SQUAD NOW' : REGISTRATION_CLOSED_LABEL.toUpperCase()}
             </button>
           </div>
         </div>

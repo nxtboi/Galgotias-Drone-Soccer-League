@@ -4,6 +4,7 @@ import {
   GCDIS_7_COLORS,
 } from '../data/droneSoccerData';
 import { GcdisLogo } from '../components/GcdisLogo';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_LABEL } from '../config/registration';
 
 export interface RulesAndSpecsPageProps {
   onNavigate: (tab: string) => void;
@@ -178,7 +179,7 @@ export const RulesAndSpecsPage: React.FC<RulesAndSpecsPageProps> = ({
                   onClick={onOpenRegister}
                   className="xotc-btn-lime px-5 py-2.5 text-xs font-orbitron font-bold uppercase tracking-wider cursor-pointer"
                 >
-                  Register Now →
+                  {REGISTRATION_OPEN ? 'Register Now →' : REGISTRATION_CLOSED_LABEL}
                 </button>
               )}
             </div>

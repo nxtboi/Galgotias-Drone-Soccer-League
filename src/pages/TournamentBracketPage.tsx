@@ -1,4 +1,5 @@
 import React from 'react';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_LABEL } from '../config/registration';
 
 export interface TournamentBracketPageProps {
   onNavigate: (tab: string) => void;
@@ -91,7 +92,7 @@ export const TournamentBracketPage: React.FC<TournamentBracketPageProps> = ({
                   onClick={() => onOpenRegister ? onOpenRegister() : onNavigate('register')}
                   className="xotc-btn-lime w-full sm:w-auto min-h-[46px] px-7 py-3 text-xs text-center justify-center flex items-center cursor-pointer"
                 >
-                  Register Your Squad Now
+                  {REGISTRATION_OPEN ? 'Register Your Squad Now' : REGISTRATION_CLOSED_LABEL}
                 </button>
                 <button
                   onClick={() => onNavigate('home')}

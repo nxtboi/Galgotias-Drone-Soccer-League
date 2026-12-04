@@ -15,6 +15,7 @@ import {
   getPendingGoogleSignup,
   type PendingGoogleSignup,
 } from '../components/GoogleSignInButton';
+import { REGISTRATION_OPEN } from '../config/registration';
 
 export interface TeamRegistrationPageProps {
   onNavigate: (tab: string) => void;
@@ -263,8 +264,8 @@ export const TeamRegistrationPage: React.FC<TeamRegistrationPageProps> = ({
           </div>
         )}
 
-        {/* REGISTRATIONS CLOSED NOTICE */}
-        {step < 4 && (
+        {/* REGISTRATIONS CLOSED NOTICE (switch: src/config/registration.ts) */}
+        {!REGISTRATION_OPEN && step < 4 && (
           <div className="bg-white border border-slate-200 rounded-3xl p-8 sm:p-12 shadow-xl text-center max-w-3xl mx-auto space-y-6">
             <div className="w-16 h-16 mx-auto rounded-full bg-red-100 border border-red-300 flex items-center justify-center text-red-600 text-2xl font-bold">
               🔒
@@ -291,7 +292,7 @@ export const TeamRegistrationPage: React.FC<TeamRegistrationPageProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('overview')}
+                onClick={() => onNavigate('home')}
                 className="px-6 py-3 rounded-xl bg-slate-100 text-slate-700 font-sans font-bold text-xs uppercase tracking-wider hover:bg-slate-200 transition-all cursor-pointer"
               >
                 View Tournament Overview
@@ -307,7 +308,7 @@ export const TeamRegistrationPage: React.FC<TeamRegistrationPageProps> = ({
           </div>
         )}
 
-        {false && step === 1 && (
+        {REGISTRATION_OPEN && step === 1 && (
           <form
             onSubmit={handleNextStep}
             className="bg-white border border-blue-200 rounded-3xl p-6 sm:p-10 shadow-xs text-left space-y-6"

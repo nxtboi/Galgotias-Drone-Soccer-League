@@ -1,6 +1,7 @@
 import React from 'react';
 import { Parallax3DSection, Tilt3DCard } from './Parallax3DSection';
 import { GcdisLogo } from './GcdisLogo';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_LABEL } from '../config/registration';
 
 export interface GcdisSpotlightBannerProps {
   onNavigate: (page: string) => void;
@@ -41,7 +42,7 @@ export const GcdisSpotlightBanner: React.FC<GcdisSpotlightBannerProps> = ({ onNa
                 onClick={() => handleJump('register')}
                 className="xotc-btn-lime px-6 sm:px-7 py-3 sm:py-3.5 text-xs text-center justify-center flex items-center cursor-pointer"
               >
-                REGISTER SQUAD NOW
+                {REGISTRATION_OPEN ? 'REGISTER SQUAD NOW' : REGISTRATION_CLOSED_LABEL.toUpperCase()}
               </button>
             </div>
           </section>

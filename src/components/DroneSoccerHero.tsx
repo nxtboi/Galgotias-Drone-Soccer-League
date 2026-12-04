@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 import { GcdisLogo } from './GcdisLogo';
 import { GDSL_TOURNAMENT_INFO } from '../data/droneSoccerData';
+import { REGISTRATION_OPEN } from '../config/registration';
 
 const HERO_VIDEO_HD = '/hero-drone-soccer.mp4';
 const HERO_VIDEO_MOBILE = '/hero-drone-soccer-mobile.mp4';
@@ -293,13 +294,23 @@ export const DroneSoccerHero: React.FC<DroneSoccerHeroProps> = ({
           <div className="relative z-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-col xs:flex-row sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
-              <button
-                onClick={onRegisterClick}
-                className="px-5 sm:px-8 py-2.5 text-xs sm:text-sm flex items-center justify-center gap-2.5 cursor-pointer bg-neutral-900 border border-amber-400/50 text-amber-300 font-orbitron font-bold uppercase tracking-wider rounded-xl hover:border-amber-400 transition-all shadow-lg"
-                title="Registrations closed on Dec 03, 2026"
-              >
-                <span>🔒 REGISTRATIONS CLOSED</span>
-              </button>
+              {REGISTRATION_OPEN ? (
+                <button
+                  onClick={onRegisterClick}
+                  className="xotc-btn-lime min-h-[42px] sm:min-h-[46px] px-5 sm:px-8 py-2.5 text-xs sm:text-sm flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_4px_20px_rgba(208,254,29,0.35)]"
+                >
+                  <span>REGISTER SQUAD NOW</span>
+                  <span>→</span>
+                </button>
+              ) : (
+                <button
+                  onClick={onRegisterClick}
+                  className="px-5 sm:px-8 py-2.5 text-xs sm:text-sm flex items-center justify-center gap-2.5 cursor-pointer bg-neutral-900 border border-amber-400/50 text-amber-300 font-orbitron font-bold uppercase tracking-wider rounded-xl hover:border-amber-400 transition-all shadow-lg"
+                  title="Registrations closed on Dec 03, 2026"
+                >
+                  <span>🔒 REGISTRATIONS CLOSED</span>
+                </button>
+              )}
 
               <button
                 onClick={handleScrollToPrizePool}

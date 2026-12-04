@@ -7,6 +7,7 @@ import {
   ParallaxDepthLayer,
   Tilt3DCard,
 } from './Parallax3DSection';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_LABEL } from '../config/registration';
 
 export interface TournamentOverviewSectionProps {
   onRegisterClick: () => void;
@@ -154,8 +155,8 @@ export const TournamentOverviewSection: React.FC<TournamentOverviewSectionProps>
                   onClick={onRegisterClick}
                   className="xotc-btn-lime px-5 sm:px-7 py-3 text-xs sm:text-sm flex items-center gap-2 cursor-pointer shadow-[0_0_30px_rgba(208,254,29,0.35)]"
                 >
-                  <span>REGISTER TO COMPETE</span>
-                  <span>→</span>
+                  <span>{REGISTRATION_OPEN ? 'REGISTER TO COMPETE' : REGISTRATION_CLOSED_LABEL.toUpperCase()}</span>
+                  {REGISTRATION_OPEN && <span>→</span>}
                 </button>
               </div>
             </div>

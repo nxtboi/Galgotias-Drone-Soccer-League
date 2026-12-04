@@ -43,6 +43,7 @@ import {
 } from './server/admins.ts';
 import { readPaymentDetails, savePaymentDetails } from './server/paymentDetails.ts';
 import { isEmailConfigured, sendPaymentDetailsEmail, verifyEmailTransport } from './server/mailer.ts';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_MESSAGE } from './src/config/registration.ts';
 import { getGooglePublicConfig, verifyGoogleCredential, GoogleAuthError } from './server/googleAuth.ts';
 import type { UserQuery } from './src/data/userQueriesData.ts';
 import { SEED_USER_QUERIES } from './server/seedQueries.ts';
@@ -642,6 +643,12 @@ async function startServer() {
       return;
     }
 
+    if (!REGISTRATION_OPEN) {
+      // Existing leaders still sign in above; new leaders can't start a registration
+      res.status(403).json({ success: false, code: 'REGISTRATION_CLOSED', error: REGISTRATION_CLOSED_MESSAGE });
+      return;
+    }
+
     res.json({
       success: true,
       status: 'new_leader',
@@ -808,6 +815,11 @@ async function startServer() {
         updatedTeams[existingIndex] = savedTeam;
         action = 'updated';
       } else {
+        // Registration closed (src/config/registration.ts): only admins can add new teams
+        if (!REGISTRATION_OPEN && !getActiveAdmin(req)) {
+          res.status(403).json({ success: false, code: 'REGISTRATION_CLOSED', error: REGISTRATION_CLOSED_MESSAGE });
+          return;
+        }
         // New public registration (limited per visitor so the roster can't be spammed)
         if (!getActiveAdmin(req)) {
           const ip = req.ip || req.socket.remoteAddress || 'unknown';

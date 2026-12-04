@@ -1,6 +1,7 @@
 import React from 'react';
 import { GcdisLogo } from './GcdisLogo';
 import { GDSL_TOURNAMENT_INFO } from '../data/droneSoccerData';
+import { REGISTRATION_OPEN, REGISTRATION_CLOSED_LABEL } from '../config/registration';
 
 export interface FooterProps {
   onNavigate: (page: string) => void;
@@ -83,7 +84,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenShare }) => {
             <ul className="space-y-2.5 text-xs font-sans text-neutral-300">
               <li>
                 <button onClick={() => handleNav('register')} className="hover:text-[#d0fe1d] transition-colors font-semibold text-white cursor-pointer">
-                  Squad Registration
+                  {REGISTRATION_OPEN ? 'Squad Registration' : REGISTRATION_CLOSED_LABEL}
                 </button>
               </li>
               <li>
@@ -117,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenShare }) => {
                 onClick={() => handleNav('register')}
                 className="xotc-btn-lime w-full py-2.5 px-4 text-[11px] text-center cursor-pointer"
               >
-                REGISTER NOW
+                {REGISTRATION_OPEN ? 'REGISTER NOW' : REGISTRATION_CLOSED_LABEL.toUpperCase()}
               </button>
 
               <button
